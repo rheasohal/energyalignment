@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Energy Alignment</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream:    #f5ede0;
+      --cream2:   #faf4eb;
+      --tan:      #e8d5b7;
+      --border:   #e2cdb0;
+      --brown:    #4a3520;
+      --mid:      #7a6045;
+      --accent:   #8c6239;
+      --gold:     #9c7a4a;
+      --light-gold: #c4a97a;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Jost', sans-serif;
+      background: #efe6d5;
+      color: var(--brown);
+      min-height: 100vh;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(245, 237, 224, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 0.5px solid var(--border);
+      padding: 0 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 60px;
+    }
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .nav-sigil {
+      width: 28px; height: 28px;
+      border: 1.5px solid var(--accent);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 13px;
+      color: var(--accent);
+    }
+    .nav-name {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 20px;
+      font-weight: 500;
+      color: var(--brown);
+      letter-spacing: 0.02em;
+    }
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+    .nav-links a {
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 300;
+      letter-spacing: 0.06em;
+      color: var(--mid);
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--accent); }
+
+    /* ── WRAPPER ── */
+    .wrapper {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 40px 24px 80px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      background: var(--cream);
+      border: 0.5px solid var(--border);
+      border-radius: 20px;
+      padding: 72px 48px 64px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -60px; left: -60px;
+      width: 240px; height: 240px;
+      border-radius: 50%;
+      background: var(--tan);
+      opacity: 0.45;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -80px; right: -50px;
+      width: 300px; height: 300px;
+      border-radius: 50%;
+      background: #dcc9a8;
+      opacity: 0.35;
+    }
+    .hero-inner { position: relative; z-index: 1; }
+    .eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 20px;
+    }
+    .hero h1 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 56px;
+      font-weight: 400;
+      line-height: 1.12;
+      color: var(--brown);
+      margin-bottom: 22px;
+    }
+    .hero h1 em { font-style: italic; color: #7a5230; }
+    .hero-sub {
+      font-size: 16px;
+      font-weight: 300;
+      color: var(--mid);
+      line-height: 1.75;
+      max-width: 480px;
+      margin: 0 auto 36px;
+    }
+    .cta-btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #f9f0e3;
+      font-family: 'Jost', sans-serif;
+      font-size: 13px;
+      font-weight: 400;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 14px 36px;
+      border-radius: 40px;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+    .cta-btn:hover { background: #7a5230; }
+
+    /* ── SERVICES GRID ── */
+    .grid2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .card {
+      background: var(--cream2);
+      border: 0.5px solid var(--border);
+      border-radius: 16px;
+      padding: 32px 28px;
+    }
+    .card-icon {
+      width: 42px; height: 42px;
+      background: var(--tan);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 18px;
+    }
+    .card-icon svg { width: 18px; height: 18px; fill: var(--gold); }
+    .card h3 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 23px;
+      font-weight: 500;
+      color: var(--brown);
+      margin-bottom: 12px;
+    }
+    .card p {
+      font-size: 14px;
+      font-weight: 300;
+      color: var(--mid);
+      line-height: 1.75;
+    }
+
+    /* ── QUOTE BAND ── */
+    .quote-band {
+      background: var(--brown);
+      border-radius: 16px;
+      padding: 44px 48px;
+      text-align: center;
+    }
+    .quote-band blockquote {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 28px;
+      font-style: italic;
+      color: var(--cream);
+      line-height: 1.5;
+      margin-bottom: 14px;
+    }
+    .quote-band cite {
+      font-size: 11px;
+      font-weight: 300;
+      color: var(--light-gold);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    /* ── ABOUT ── */
+    .about-row {
+      display: grid;
+      grid-template-columns: 1fr 1.7fr;
+      gap: 16px;
+    }
+    .about-avatar {
+      background: var(--tan);
+      border: 0.5px solid var(--border);
+      border-radius: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+      gap: 14px;
+      text-align: center;
+    }
+    .avatar-circle {
+      width: 84px; height: 84px;
+      border-radius: 50%;
+      background: var(--light-gold);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 30px;
+      color: var(--brown);
+    }
+    .avatar-name {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 21px;
+      color: var(--brown);
+    }
+    .avatar-title {
+      font-size: 11px;
+      font-weight: 300;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+    .about-text {
+      background: var(--cream2);
+      border: 0.5px solid var(--border);
+      border-radius: 16px;
+      padding: 36px 32px;
+    }
+    .about-text h2 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 30px;
+      font-weight: 400;
+      color: var(--brown);
+      margin-bottom: 16px;
+    }
+    .about-text p {
+      font-size: 14px;
+      font-weight: 300;
+      color: var(--mid);
+      line-height: 1.8;
+    }
+
+    /* ── CONTACT BAR ── */
+    .contact-bar {
+      background: var(--cream);
+      border: 0.5px solid var(--border);
+      border-radius: 16px;
+      padding: 30px 36px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .contact-bar h3 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 24px;
+      font-weight: 400;
+      color: var(--brown);
+      margin-bottom: 4px;
+    }
+    .contact-bar p { font-size: 14px; font-weight: 300; color: var(--mid); }
+    .contact-btn {
+      display: inline-block;
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      font-family: 'Jost', sans-serif;
+      font-size: 13px;
+      font-weight: 400;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 12px 30px;
+      border-radius: 40px;
+      cursor: pointer;
+      background: transparent;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.2s, color 0.2s;
+    }
+    .contact-btn:hover { background: var(--accent); color: #f9f0e3; }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center;
+      font-size: 12px;
+      font-weight: 300;
+      color: var(--gold);
+      letter-spacing: 0.06em;
+      padding-top: 8px;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 640px) {
+      nav { padding: 0 20px; }
+      .nav-links { display: none; }
+      .hero { padding: 48px 24px; }
+      .hero h1 { font-size: 38px; }
+      .grid2, .about-row { grid-template-columns: 1fr; }
+      .quote-band { padding: 32px 24px; }
+      .quote-band blockquote { font-size: 22px; }
+      .contact-bar { flex-direction: column; text-align: center; }
+      .wrapper { padding: 24px 16px 60px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-brand">
+      <div class="nav-sigil">✦</div>
+      <span class="nav-name">Energy Alignment</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <div class="wrapper">
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-inner">
+        <p class="eyebrow">Healing &amp; Sacred Practice</p>
+        <h1>Come home<br>to <em>yourself</em></h1>
+        <p class="hero-sub">Ancient wisdom, ancestral healing, and the transformative practice of Ho'oponopono — a gentle path back to wholeness.</p>
+        <a href="#contact" class="cta-btn">Begin your journey</a>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <div class="grid2" id="services">
+      <div class="card">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+        </div>
+        <h3>Ho'oponopono</h3>
+        <p>A Hawaiian practice of reconciliation and forgiveness. Through four simple phrases, we release what no longer serves us and return to love, peace, and inner freedom.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3zM5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82z"/></svg>
+        </div>
+        <h3>Ancestral healing</h3>
+        <p>We carry patterns, wounds, and gifts from those who came before us. Through ancestral healing, we honour our lineage, break inherited cycles, and reclaim our wholeness.</p>
+      </div>
+    </div>
+
+    <!-- QUOTE -->
+    <div class="quote-band">
+      <blockquote>"I'm sorry. Please forgive me. Thank you. I love you"</blockquote>
+      <cite>The four phrases of Ho'oponopono</cite>
+    </div>
+
+    <!-- ABOUT -->
+    <div class="about-row" id="about">
+      <div class="about-avatar">
+        <div class="avatar-circle">✦</div>
+        <!-- Replace the text below with her name -->
+        <p class="avatar-name">Geeta Sohal</p>
+        <p class="avatar-title">Healer &amp; Guide</p>
+      </div>
+      <div class="about-text">
+        <h2>About this practice</h2>
+        <p>With a heart rooted in ancestral wisdom and a deep reverence for the healing traditions passed down through generations, this practice offers a safe and sacred space for those seeking to reconnect — with themselves, their lineage, and the quiet knowing within.<br><br>Whether you are new to these teachings or returning to deepen your journey, you are warmly welcome here.</p>
+      </div>
+    </div>
+
+    <!-- CONTACT -->
+    <div class="contact-bar" id="contact">
+      <div>
+        <h3>Ready to connect?</h3>
+        <p>Reach out to begin your healing journey.</p>
+      </div>
+      <!-- Replace href with mailto:youremail@example.com or a booking link -->
+      <a href="mailto:youremail@example.com" class="contact-btn">Get in touch</a>
+    </div>
+
+    <footer>
+      &copy; 2026 Energy Alignment &nbsp;·&nbsp; All rights reserved
+    </footer>
+
+  </div>
+
+</body>
+</html>
